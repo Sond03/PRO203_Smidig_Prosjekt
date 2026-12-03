@@ -45,4 +45,19 @@ next-env.d.ts
 .cache
 .eslintcache
 .turbo
+
+# database 
+*.dump
+*.sql.bak
+*.sqlite
+*.db
+pgdata/
+postgres-data/
+
+# docker
+docker-compose.override.yml
+
+# editor
+.vscode/
+.idea/
 .swc
