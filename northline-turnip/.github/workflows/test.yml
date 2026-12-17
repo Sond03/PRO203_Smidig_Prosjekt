@@ -1,0 +1,40 @@
+# H5b: kjører alle testene, også testen av dataisolasjonen, ved hver push og pull request.
+# Feiler en test, blir bygget rødt i GitHub, og endringen skal ikke flettes inn.
+name: Tester
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      ADMIN_URL: postgres://postgres:postgres@localhost:5432/postgres
+      APP_PASSORD: northline
+      DATABASE_URL: postgres://northline_app:northline@localhost:5432/northline
+      SESJON_HEMMELIGHET: kun-for-test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - name: Opprett database med testdata
+        run: npm run db:init
+      - name: Kjør tester (dataisolasjon og akseptkriterier)
+        run: npm test

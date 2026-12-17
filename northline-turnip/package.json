@@ -1,0 +1,30 @@
+{
+  "name": "northline-turnip",
+  "version": "1.0.0",
+  "description": "Ett-klikk-registrering av avvik og erfaring. Team Northline, PRO203 Smidig prosjekt, Høyskolen Kristiania.",
+  "scripts": {
+    "db:init": "bash scripts/init-db.sh",
+    "start": "tsx src/server.ts",
+    "dev": "tsx watch src/server.ts",
+    "test": "node --import tsx --test --test-concurrency=1 test/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "author": "Team Northline",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "express": "^4.22.3",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.25",
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2"
+  },
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  }
+}

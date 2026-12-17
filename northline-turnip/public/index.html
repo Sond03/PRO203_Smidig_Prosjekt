@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northline | Avvik og erfaring</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="telefon">
+  <header>
+    <button class="tilbake" id="tilbake" hidden aria-label="Tilbake">‹</button>
+    <div>
+      <div class="merke">NORTHLINE</div>
+      <h1 id="tittel">Logg inn</h1>
+    </div>
+  </header>
+
+  <main>
+    <!-- Innlogging -->
+    <section class="skjerm" id="s-logginn" data-tittel="Logg inn">
+      <p class="under">Logg inn med e-posten din. Testbrukerne under har fiktive data.</p>
+      <input type="email" id="epost" placeholder="navn@firma.no" autocomplete="email">
+      <button class="hoved" id="loggInnKnapp">Logg inn</button>
+      <span class="etikett">Testbrukere</span>
+      <div class="kort" id="testbrukere">
+        <div class="rad klikkbar" data-epost="ingrid@fjordprosjekt.test"><span>Ingrid Berg<small>Ingeniør, Fjordprosjekt (kunde A)</small></span>›</div>
+        <div class="rad klikkbar" data-epost="kari@fjordprosjekt.test"><span>Kari Lund<small>Kvalitetsleder, Fjordprosjekt (kunde A)</small></span>›</div>
+        <div class="rad klikkbar" data-epost="ola@nordbygg.test"><span>Ola Nilsen<small>Ingeniør, Nordbygg (kunde B)</small></span>›</div>
+        <div class="rad klikkbar" data-epost="siri@nordbygg.test"><span>Siri Dahl<small>Kvalitetsleder, Nordbygg (kunde B)</small></span>›</div>
+      </div>
+      <div class="melding feil" id="loggInnFeil"></div>
+    </section>
+
+    <!-- Hjem -->
+    <section class="skjerm" id="s-hjem" data-tittel="Hei">
+      <div class="varsel" id="varselBanner" hidden></div>
+      <div class="prosjektboks">
+        <span class="etikett" style="margin-top:0">I dag</span>
+        <strong id="dagensProsjekt">Henter kalender ...</strong>
+        <button class="lenke" id="hvorforKnapp">Hvorfor vet appen dette?</button>
+      </div>
+      <button class="stor avvik" data-gaa="avvik"><div class="ikon">!</div><div><strong>Registrer avvik</strong><span>Noe gikk galt eller er feil</span></div></button>
+      <button class="stor erfaring" data-gaa="erfaring"><div class="ikon">✦</div><div><strong>Del en erfaring</strong><span>Noe som fungerte, en tvil, en lærdom</span></div></button>
+      <span class="etikett">Din oversikt</span>
+      <div class="kort">
+        <div class="rad klikkbar" data-gaa="utkast"><span>Utkast som venter</span><span class="pille gul" id="antallUtkast">0</span></div>
+        <div class="rad klikkbar" data-gaa="effekt"><span>Erfaringene dine er brukt</span><span class="pille gronn" id="antallBrukt">0 ganger</span></div>
+        <div class="rad klikkbar" data-gaa="innstillinger"><span>Innstillinger</span>›</div>
+      </div>
+      <div id="lederMeny" hidden>
+        <span class="etikett">Kvalitetsleder</span>
+        <div class="kort">
+          <div class="rad klikkbar" data-gaa="leder-avvik"><span>Innsendte avvik</span>›</div>
+          <div class="rad klikkbar" data-gaa="leder-erfaringer"><span>Erfaringer fra teamet</span>›</div>
+        </div>
+      </div>
+      <div class="mellom"></div>
+      <button class="lenke" id="loggUt" style="align-self:center">Logg ut</button>
+    </section>
+
+    <!-- Registrer avvik: H1, H2, H3, H4, H8a-c -->
+    <section class="skjerm" id="s-avvik" data-tittel="Registrer avvik">
+      <p class="under">Vi har fylt ut det vi kunne. Sjekk forslagene og fortell kort hva som er galt.</p>
+      <div class="felt" id="feltProsjekt"></div>
+      <div class="felt" id="feltSted"></div>
+      <span class="etikett">Hva er galt?</span>
+      <div id="taleAvvik"></div>
+      <div class="mellom"></div>
+      <button class="hoved" id="sendAvvik" disabled>Send avvik</button>
+      <button class="sekundær" id="utkastAvvik">Lagre som utkast</button>
+      <div class="melding" id="avvikMelding"></div>
+    </section>
+
+    <!-- Kvittering -->
+    <section class="skjerm" id="s-sendt" data-tittel="Sendt">
+      <div class="ferdig">
+        <div class="hake">✓</div>
+        <h2 id="sendtTittel">Avviket er sendt</h2>
+        <div class="tid" id="sendtTid">0 sek</div>
+        <p>fra du trykket til det var sendt</p>
+        <p id="sendtTekst"></p>
+      </div>
+      <div class="mellom"></div>
+      <button class="hoved" data-gaa="hjem">Ferdig</button>
+    </section>
+
+    <!-- Utkast: H2 -->
+    <section class="skjerm" id="s-utkast" data-tittel="Utkast">
+      <p class="under">Avvik uten beskrivelse blir liggende her. Legg til en kort beskrivelse innen 24 timer, så sendes de.</p>
+      <div class="kort" id="utkastListe"></div>
+      <div id="utkastFullfor" hidden>
+        <span class="etikett">Beskrivelse</span>
+        <div id="taleUtkast"></div>
+        <button class="hoved" id="sendUtkast" disabled>Send avvik</button>
+        <div class="melding" id="utkastMelding"></div>
+      </div>
+    </section>
+
+    <!-- Del erfaring: H7 -->
+    <section class="skjerm" id="s-erfaring" data-tittel="Del en erfaring">
+      <span class="etikett" style="margin-top:0">Hva slags erfaring?</span>
+      <div class="chips" id="kategorier">
+        <button class="chip" data-kategori="fungerte">Fungerte bra<small>En løsning som gikk bedre enn ventet</small></button>
+        <button class="chip" data-kategori="annerledes">Burde vært gjort annerledes<small>Noe vi ville endret neste gang</small></button>
+        <button class="chip" data-kategori="tvil">En tvil som ble stående<small>Noe du er usikker på</small></button>
+      </div>
+      <span class="etikett">Fortell kort</span>
+      <div id="taleErfaring"></div>
+      <div class="mellom"></div>
+      <button class="hoved" id="delErfaring" disabled>Del erfaringen</button>
+      <div class="melding" id="erfaringMelding"></div>
+    </section>
+
+    <!-- Effektskjerm: H6 -->
+    <section class="skjerm" id="s-effekt" data-tittel="Erfaringene dine er brukt">
+      <p class="under">Her ser du hvor andre har brukt det du har delt.</p>
+      <div id="effektListe"></div>
+    </section>
+
+    <!-- Innstillinger: H4 -->
+    <section class="skjerm" id="s-innstillinger" data-tittel="Innstillinger">
+      <div class="kort">
+        <div class="rad">
+          <span>Bruk posisjon til å foreslå sted<small>Posisjonen brukes bare når du registrerer, og lagres aldri. Er den av, velger du sted selv.</small></span>
+          <button class="bryter" id="posisjonBryter" aria-label="Bruk posisjon"></button>
+        </div>
+      </div>
+      <p class="under" id="kundeInfo"></p>
+      <p class="under"><small>Demo: posisjonen er simulert til Fjordparken, 3. etasje, siden løsningen ikke testes på en ekte byggeplass.</small></p>
+    </section>
+
+    <!-- Kvalitetsleder: avvik -->
+    <section class="skjerm" id="s-leder-avvik" data-tittel="Innsendte avvik">
+      <div id="lederAvvikListe"></div>
+    </section>
+
+    <!-- Kvalitetsleder: erfaringer, H6 -->
+    <section class="skjerm" id="s-leder-erfaringer" data-tittel="Erfaringer fra teamet">
+      <p class="under">Bruk en erfaring i et prosjekt. Den som delte den, får beskjed.</p>
+      <div id="lederErfaringListe"></div>
+    </section>
+  </main>
+</div>
+
+<div class="ark-bakgrunn" id="arkBakgrunn"></div>
+<div class="ark" id="hvorforArk">
+  <h3>Hvorfor vet appen dette?</h3>
+  <ul>
+    <li><b>Prosjekt</b> hentes fra avtalen i kalenderen din akkurat nå.</li>
+    <li><b>Sted</b> foreslås fra posisjonen din i det øyeblikket du registrerer, og bare hvis du har slått det på. Posisjonen lagres aldri.</li>
+    <li>Dataene dine ligger bare hos <b id="arkKunde">din arbeidsgiver</b> og deles aldri med andre kunder av Turnip.</li>
+  </ul>
+  <button class="hoved" id="lukkArk">Skjønner</button>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
